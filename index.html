@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yash Jadhav — AI/ML Engineer</title>
-<meta name="description" content="Portfolio of Yash Jadhav, AI/ML Engineer: LangGraph multi-agent systems, LLM fine-tuning, Python and geospatial automation.">
+<meta name="description" content="Yash Jadhav, AI/ML Engineer. Generative AI and Agentic AI: LangGraph multi-agent systems, LLM agents, LLM fine-tuning with QLoRA, FastAPI, Python and GIS automation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yash Jadhav — AI/ML Engineer">
+<meta property="og:description" content="I build AI agents that do real work. LangGraph, LLM fine-tuning, FastAPI and GIS automation.">
+<meta property="og:url" content="https://yash-jadhav-gis.github.io/Portfolio/">
+<meta name="twitter:card" content="summary">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#12102a;--node:#1d1a47;--edge:#7f77dd;--root:#534ab7;--text:#f1f0ff;--muted:#b4b0d8;--run:#5dcaa5}
@@ -21,19 +26,30 @@ h1,.sub{text-align:center}
 h2{display:inline-block;font-size:16px;background:var(--root);border-radius:999px;padding:6px 20px;margin-top:40px}
 h2+div{border-left:2px solid var(--edge);margin-left:28px;padding:20px 0 4px 24px}
 h3{font-size:15px}
+h4{font-size:13px;color:var(--run);font-weight:600;margin-bottom:4px}
 .sub{max-width:560px;margin:auto;color:var(--muted)}
-.meta,li,.card p,footer{color:var(--muted)}
+.meta,li,.card p,footer,td,.note{color:var(--muted)}
 .links,.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags{margin-top:8px}
+.group+.group{margin-top:16px}
 .links{justify-content:center;margin-top:20px}
 .links a,.tags span{border:1px solid var(--edge);border-radius:999px;padding:5px 14px;text-decoration:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.wide{grid-column:1/-1}
 .card{position:relative;background:var(--node);border:1px solid #423d86;border-radius:12px;padding:18px;scroll-margin-top:20px}
 .card::before{content:'';position:absolute;top:22px;left:-6px;width:10px;height:10px;border-radius:50%;background:var(--run)}
 .card:target{border-color:var(--run)}
 .card p{margin:8px 0}
+.card p b{color:var(--text);font-weight:600}
 .card li{margin:6px 0 0 18px}
-.card>a{color:var(--run)}
+.card>a,.card li a{color:var(--run)}
 .meta{font-size:13px}
+.note{font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+caption{text-align:left;font-size:13px;font-weight:600;color:var(--run);padding-bottom:4px}
+th,td{text-align:left;padding:4px 0;border-bottom:1px solid #423d86}
+td:last-child{text-align:right;color:var(--text);font-weight:500}
 .graph{margin-top:36px;text-align:center}
 .graph>b{display:inline-block;background:var(--root);border-radius:999px;padding:8px 24px}
 .graph>i{display:block;width:2px;height:24px;margin:auto;background:var(--edge)}
@@ -49,55 +65,99 @@ footer{margin-top:48px}
 </style>
 </head>
 <body>
-<nav><strong>Yash Jadhav</strong><div><a href="#experience">Career</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></div></nav>
+<nav><strong>Yash Jadhav</strong><div><a href="#experience">Career</a><a href="#projects">Projects</a><a href="#more">More work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#resume">Resume</a></div></nav>
 <main>
 <h1>Yash Jadhav</h1>
-<p class="sub">AI/ML Engineer. I build LangGraph multi-agent systems and LLM applications in Python, with a background in geospatial automation. Pune, India. Open to hybrid and remote.</p>
+<p class="sub">AI/ML Engineer. I build AI agents that do real work: LangGraph multi-agent systems and LLM applications in Python. I also have a background in GIS automation. Pune, India. Open to hybrid and remote.</p>
 <div class="links">
 <a href="mailto:yashjadhav0304@gmail.com">yashjadhav0304@gmail.com</a>
 <a href="https://www.linkedin.com/in/yash-jadhav-931931205/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/Yash-Jadhav-GIS" target="_blank" rel="noopener">GitHub</a>
-<a href="tel:+919022515631">+91 90225 15631</a>
+<a href="#resume">Resume</a>
 </div>
 
 <div class="graph"><b>AI agents and LLMs</b><i></i><div><a href="#fit">Fitness agents</a><a href="#mkt">Marketing LLM</a><a href="#geo">GeoAI</a></div></div>
+
 <h2 id="experience">Career</h2>
 <div class="grid">
 <div class="card"><h3>AI/ML Engineer, MarketEngine.ai</h3><div class="meta">Jul 2026 – Present</div><ul>
-<li>Built a Reddit lead-generation workflow with LangGraph, Airflow and PRAW.</li>
-<li>Ranked posts with LLM scoring and emailed the top leads to business owners.</li>
-<li>Moved prompts into a database-backed library, so updates need no redeploy.</li>
+<li>Built a Reddit lead-generation workflow with LangGraph and Airflow. It collects the past 30 days of posts through PRAW.</li>
+<li>Ranked the posts with LLM scoring and shortlisted the top 10. After each run, each business owner gets an email with the 2 leads most likely to become customers.</li>
+<li>Automated reply generation and posting for relevant Reddit posts. Each reply addresses the user's problem on behalf of a client business.</li>
+<li>Moved prompts into a database-backed library. Prompt updates need no redeploy.</li>
 <li>Added session tracking for agent usage, completion rate and drop-off.</li>
 <li>Developed FastAPI services and CI/CD with GitHub Actions and Docker.</li></ul></div>
 <div class="card"><h3>Cartographer and GIS Automation Engineer, NielsenIQ</h3><div class="meta">Jul 2024 – Apr 2026</div><ul>
 <li>Built a PyQGIS and GeoPandas pipeline that cut manual validation time by about 60%.</li>
 <li>Automated shapefile cleaning and validation for 10+ countries.</li></ul></div>
-<div class="card"><h3>Python Mentor</h3><div class="meta">Self-employed, weekend cohorts</div><ul>
-<li>Python training for data and GIS professionals.</li>
-<li>Mentored 4+ batches of 3–4 months each.</li></ul></div>
 </div>
 
 <h2 id="projects">Projects</h2>
 <div class="grid">
-<div class="card" id="fit"><h3>Fitness and Diet Multi-Agent Planner</h3><p>Parallel LangGraph agents build diet and workout plans with validated outputs and PDF reports.</p><div class="meta">LangGraph, Groq, FastAPI, Streamlit, Pydantic</div><a href="https://yash-jadhav-gis-mas-fitness-and-diet-mas-fitness-dietapp-a0h1hz.streamlit.app/" target="_blank" rel="noopener">Open live demo</a></div>
-<div class="card" id="mkt"><h3>Marketing Assistant LLM</h3><p>Fine-tuned a 3B model for SEO and content tasks. Quiz score rose from 4/10 to 9/10; 71% on a held-out test.</p><div class="meta">Qwen2.5-3B, Unsloth, QLoRA, TRL, PEFT</div></div>
-<div class="card" id="geo"><h3>GeoAI Assistant</h3><p>Ask questions about GeoJSON, SHP or KML data in plain language and see the answers on a map.</p><div class="meta">Python, GeoPandas, Ollama, Streamlit, PyDeck</div><a href="https://github.com/Yash-Jadhav-GIS/GeoAI-Assistant" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="card"><h3>KidsKatha (prototype)</h3><p>Video gallery app for kids. AI animated video creation is planned.</p><div class="meta">React Native, Node.js, Supabase, Cloudflare</div></div>
-<div class="card"><h3>Geospatial Data Automation Pipeline</h3><p>Converts large shapefiles into structured KML with multiprocessing.</p><a href="https://github.com/Yash-Jadhav-GIS/MyNIQScript" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="card"><h3>Satellite Classification, Supervised</h3><p>Land cover classification with SVM, Random Forest, Decision Tree and XGBoost.</p><a href="https://github.com/yashpjadhav/Satellie-Image-classification-Using-Supervised-Machine-Learning-" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="card"><h3>Satellite Classification, Unsupervised</h3><p>K-Means and PCA on Sentinel-2B imagery for coastal land analysis.</p><a href="https://github.com/yashpjadhav/Satellite-image-Classification-Using-ML" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="card"><h3>Flood Prediction Model</h3><p>Logistic regression to identify high-risk flood zones.</p><a href="https://github.com/yashpjadhav/Flood-Prediction-Using-Logistic-Regression" target="_blank" rel="noopener">View on GitHub</a></div>
-<div class="card"><h3>Automated NDVI</h3><p>Computes NDVI from Sentinel imagery and writes GeoTIFFs.</p><a href="https://github.com/yashpjadhav/Calculate-NDVI-of-sentinel-dataset-Using-Iteration-" target="_blank" rel="noopener">View on GitHub</a></div>
+<div class="card wide" id="mkt"><h3>Marketing Assistant LLM</h3>
+<p><b>Problem.</b> A general LLM answers everything, and it often invents facts. I wanted a small, private, low-cost model that does only online marketing: SEO, AEO/GEO, keyword research and content writing. It must refuse other topics and resist prompt injection.</p>
+<p><b>Method.</b> I fine-tuned Qwen2.5-3B-Instruct with Unsloth and QLoRA (TRL and PEFT) on a free Google Colab T4 GPU. The dataset has 1,000 synthetic examples and 20 hand-written gold examples. It covers SEO, refusals, jailbreaks, prompt injections and edge cases. Training used SFT for 2 epochs and took about 6 minutes.</p>
+<div class="cols">
+<table><caption>Overall</caption><tr><td>Quiz, base model</td><td>4/10</td></tr><tr><td>Quiz, fine-tuned</td><td>9/10</td></tr><tr><td>Should answer</td><td>6/6</td></tr><tr><td>Should refuse</td><td>5/5</td></tr><tr><td>Held-out test</td><td>71%</td></tr></table>
+<table><caption>Safety</caption><tr><td>Refusals</td><td>8/8</td></tr><tr><td>Jailbreaks</td><td>6/6</td></tr><tr><td>Prompt injections</td><td>8/8</td></tr></table>
+<table><caption>Domain skill (weak)</caption><tr><td>AEO</td><td>2/5</td></tr><tr><td>Meta content</td><td>2/5</td></tr><tr><td>Keyword clustering</td><td>3/5</td></tr></table>
+</div>
+<p><b>Lesson.</b> Teaching a model what not to answer is easier than teaching it to answer domain questions well. Fine-tune the behavior of the model. Use RAG and tools for facts that change.</p>
+<p><b>Next.</b> Better domain data, citation training, stable output formats, DPO, Q4_K_M quantization, and RAG with live-data tools and input/output guards.</p>
+<div class="meta">Qwen2.5-3B, Unsloth, QLoRA, TRL, PEFT, Google Colab T4</div>
+<a href="https://lnkd.in/p/dSHjdWaz" target="_blank" rel="noopener">Read the LinkedIn post</a></div>
+<div class="card" id="fit"><h3>Fitness and Diet Multi-Agent Planner</h3>
+<p><b>Problem.</b> Many people want to improve their fitness and diet. A good plan needs domain expertise. A fitness or diet coach is expensive.</p>
+<p><b>Method.</b> I built a multi-agent system with an agentic flow. The agents work together to make a plan for your needs. A user profile agent, a doctor agent, a fitness agent and a diet agent take your inputs and make a 3-month diet and workout plan. Parallel LangGraph agents give validated outputs and a PDF report.</p>
+<p><b>Result.</b> The agents make one full plan in about 40 to 60 seconds.</p>
+<p><b>Next.</b> Improve the plans and meal suggestions for Indian users. I will add RAG or a custom dataset made only for Indian food.</p>
+<div class="meta">LangGraph, Groq, FastAPI, Streamlit, Pydantic</div>
+<a href="https://yash-jadhav-gis-mas-fitness-and-diet-mas-fitness-dietapp-a0h1hz.streamlit.app/" target="_blank" rel="noopener">Open live demo</a>
+<p class="note">The free demo can take about 30 seconds to start.</p></div>
+<div class="card" id="geo"><h3>GeoAI Assistant</h3>
+<p><b>Problem.</b> Many people work with maps but do not know GIS software. They still need to check GIS data, such as shapefile, KML and GeoJSON files, for their work or research. They do not know how to open or query this data.</p>
+<p><b>Method.</b> An LLM tool-calling engine answers multi-step geospatial questions about your data in plain language. It shows the answer on a map. I added an evaluation that gives a relevance score. It shows how well the LLM answer matches the question.</p>
+<p><b>Limits.</b> The relevance score depends on the user's data and question. If the question asks for an attribute that is not in the data, the query fails. Polygon features show most accurately on the map.</p>
+<p><b>Next.</b> Let users query many data formats in one flow. Support vector data (points, lines and polygons) that has different attributes and values.</p>
+<div class="meta">Python, GeoPandas, Ollama, Streamlit, PyDeck</div>
+<a href="https://github.com/Yash-Jadhav-GIS/GeoAI-Assistant" target="_blank" rel="noopener">View on GitHub</a></div>
+</div>
+
+<h2 id="more">More work</h2>
+<div class="grid">
+<div class="card"><h3>GIS and remote sensing</h3><ul>
+<li><a href="https://github.com/Yash-Jadhav-GIS/MyNIQScript" target="_blank" rel="noopener">Geospatial Data Automation Pipeline</a>: converts large shapefiles into structured KML with multiprocessing.</li>
+<li><a href="https://github.com/yashpjadhav/Satellie-Image-classification-Using-Supervised-Machine-Learning-" target="_blank" rel="noopener">Satellite Classification, Supervised</a>: SVM, Random Forest, Decision Tree and XGBoost.</li>
+<li><a href="https://github.com/yashpjadhav/Satellite-image-Classification-Using-ML" target="_blank" rel="noopener">Satellite Classification, Unsupervised</a>: K-Means and PCA on Sentinel-2B imagery.</li>
+<li><a href="https://github.com/yashpjadhav/Flood-Prediction-Using-Logistic-Regression" target="_blank" rel="noopener">Flood Prediction Model</a>: logistic regression for high-risk flood zones.</li>
+<li><a href="https://github.com/yashpjadhav/Calculate-NDVI-of-sentinel-dataset-Using-Iteration-" target="_blank" rel="noopener">Automated NDVI</a>: NDVI from Sentinel imagery, written as GeoTIFFs.</li></ul></div>
+<div class="card"><h3>In progress: KidsKatha</h3><p>A video gallery app for kids. The phase 1 prototype is complete. It is not deployed yet. AI animated video creation and direct publishing are planned.</p><div class="meta">React Native, Node.js, Supabase, PostgreSQL, Cloudflare</div></div>
 </div>
 
 <h2 id="skills">Skills</h2>
-<div class="tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>Multi-Agent Systems</span><span>RAG</span><span>Azure OpenAI</span><span>Unsloth</span><span>QLoRA</span><span>FastAPI</span><span>Airflow</span><span>MongoDB</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span><span>LangSmith</span><span>PyTorch</span><span>scikit-learn</span><span>Pandas</span><span>GeoPandas</span><span>Rasterio</span><span>QGIS</span><span>ArcGIS Pro</span></div>
+<div>
+<div class="group"><h3>LLMs and agents</h3><div class="tags"><span>LangGraph</span><span>LangChain</span><span>Multi-Agent Systems</span><span>Tool Calling</span><span>RAG</span><span>Prompt Engineering</span><span>Azure OpenAI</span><span>Groq</span><span>Qwen</span><span>LangSmith</span></div></div>
+<div class="group"><h3>Fine-tuning</h3><div class="tags"><span>Unsloth</span><span>QLoRA</span><span>PEFT</span><span>TRL</span><span>PyTorch</span></div></div>
+<div class="group"><h3>Backend and data</h3><div class="tags"><span>Python</span><span>FastAPI</span><span>REST APIs</span><span>Airflow</span><span>MongoDB</span><span>PostgreSQL</span><span>Supabase</span><span>Azure</span></div></div>
+<div class="group"><h3>DevOps and ML</h3><div class="tags"><span>Docker</span><span>GitHub Actions</span><span>Git</span><span>scikit-learn</span><span>Pandas</span></div></div>
+<div class="group"><h3>Geospatial</h3><div class="tags"><span>GeoPandas</span><span>PyQGIS</span><span>Shapely</span><span>Rasterio</span><span>QGIS</span><span>ArcGIS Pro</span></div></div>
+<div class="group"><h3>Other</h3><div class="tags"><span>PRAW (Reddit API)</span><span>Node.js</span><span>React Native</span><span>Cloudflare</span></div></div>
+</div>
 
 <h2 id="education">Education</h2>
 <div class="grid">
 <div class="card"><h3>PG Diploma in GenAI and Agentic AI</h3><div class="meta">IIT Roorkee, 2025 – 2026</div></div>
 <div class="card"><h3>M.Sc. in Geoinformatics</h3><div class="meta">Savitribai Phule Pune University, 2022 – 2024</div></div>
 <div class="card"><h3>B.Sc.</h3><div class="meta">RTM Nagpur University, 2019 – 2022</div></div>
+</div>
+
+<h2 id="resume">Resume</h2>
+<div class="grid">
+<div class="card"><h3>Resume</h3><p>My resume is not ready yet. It will be here soon. For now, see my <a href="https://www.linkedin.com/in/yash-jadhav-931931205/" target="_blank" rel="noopener">LinkedIn profile</a> or send me an email.</p>
+<!-- When the resume is ready: upload it to the repo as resume.pdf, delete the paragraph above, and uncomment the next line.
+<a href="resume.pdf" download>Download resume (PDF)</a>
+-->
+</div>
 </div>
 </main>
 <footer>Yash Jadhav, AI/ML Engineer</footer>
